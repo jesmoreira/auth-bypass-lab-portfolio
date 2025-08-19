@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block content %}
+<h2>Password Reset</h2>
+<form method="post"><input name="email" placeholder="email"><button type="submit">Request reset</button></form>
+<hr><h3>Tickets (públicos neste lab)</h3>
+<table border="1"><tr><th>id</th><th>email</th><th>token</th><th>status</th></tr>
+{% for t in tickets %}<tr><td>{{t.id}}</td><td>{{t.email}}</td><td>{{t.token}}</td><td>{{t.status}}</td></tr>{% endfor %}
+</table>
+<form action="/reset/confirm" method="post">
+  <input name="email" placeholder="email">
+  <input name="token" placeholder="token">
+  <input name="newpass" placeholder="new password" type="password">
+  <button type="submit">Confirm</button>
+</form>
+{% endblock %}
